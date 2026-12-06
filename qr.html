@@ -358,7 +358,7 @@
     // Generate QR button redirects to /qr/session?type=... (path preserved)
     const generateQrButton = document.getElementById('qrGenerateBtn');
     generateQrButton.addEventListener('click', () => {
-      const apiBase = String(window.LOFT_MODE_API_BASE || '').replace(/\\/+$/, '');
+      const apiBase = String(window.LOFT_MODE_API_BASE || '').replace(/\/+$/, '');
       if (!apiBase || apiBase.includes('YOUR-LOFT-MODE-APP')) { alert('Pairing service is not configured yet.'); return; }
       window.location.href = `${apiBase}/qr/session?type=${selectedQrType}`;
     });
