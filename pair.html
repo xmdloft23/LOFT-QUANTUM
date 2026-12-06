@@ -482,7 +482,7 @@
           throw new Error(code || 'Unable to generate pairing code. Try again.');
         }
         displayCodeSpan.innerText = code;
-        instructionPara.innerText = data.instruction || 'Open WhatsApp → Settings → Linked Devices → Link a Device → paste this code.';
+        instructionPara.innerText = (data.instruction || 'Open WhatsApp → Settings → Linked Devices → Link a Device → paste this code.') + '\n\nAfter pairing, set DEVICE_MODE=' + (data.deviceMode || deviceMode) + ' in your deployment.';
         if (data.fallback) fallbackNotify.classList.remove('hidden');
         else fallbackNotify.classList.add('hidden');
         formSection.classList.add('hidden');
