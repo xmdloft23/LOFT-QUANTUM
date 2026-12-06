@@ -463,7 +463,7 @@
       generateBtn.disabled = true;
 
       try {
-        const apiBase = String(window.LOFT_MODE_API_BASE || '').replace(/\\/+$/, '');
+        const apiBase = String(window.LOFT_MODE_API_BASE || '').replace(/\/+$/, '');
         if (!apiBase || apiBase.includes('YOUR-LOFT-MODE-APP')) throw new Error('Pairing service is not configured yet.');
         const url = `${apiBase}/code?number=${encodeURIComponent(rawNumber)}&type=${selectedSessionType}`;
         const response = await fetch(url);
