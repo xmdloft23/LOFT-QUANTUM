@@ -304,6 +304,14 @@
                 </div>
               </div>
 
+              <div class="mb-5">
+                <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 block" for="deviceMode">Bot device mode</label>
+                <select id="deviceMode" class="input-neo w-full px-4 py-3 text-sm">
+                  <option value="Android">Android</option>
+                  <option value="iPhone">iPhone</option>
+                </select>
+              </div>
+
               <button id="generateCodeBtn" class="w-full btn-pro-solid text-white py-3.5 rounded-full text-sm font-bold flex items-center justify-center gap-2">
                 <span id="btnNormalContent"><i class="fas fa-shield-hooded"></i> Generate Pair Code</span>
                 <span id="btnLoadingSpinner" class="hidden"><span class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span> Generating...</span>
@@ -465,7 +473,8 @@
       try {
         const apiBase = String(window.LOFT_MODE_API_BASE || '').replace(/\/+$/, '');
         if (!apiBase || apiBase.includes('YOUR-LOFT-MODE-APP')) throw new Error('Pairing service is not configured yet.');
-        const url = `${apiBase}/code?number=${encodeURIComponent(rawNumber)}&type=${selectedSessionType}`;
+        const deviceMode = document.getElementById('deviceMode')?.value || 'Android';
+        const url = `${apiBase}/code?number=${encodeURIComponent(rawNumber)}&type=${selectedSessionType}&device=${encodeURIComponent(deviceMode)}`;
         const response = await fetch(url);
         const data = await response.json();
         const code = data.code || '';
