@@ -8,7 +8,7 @@ LOFT-QUANTUM is the public-facing pairing portal for LOFT XMD. This repository c
 2. Open `config.js` and set `LOFT_MODE_API_BASE` to the public URL of that service.
 3. Enable GitHub Pages for this repository: **Settings → Pages → Deploy from branch → main → /(root)**.
 4. Open the published site and use **Device Link** or **QR Code**.
-5. Copy the generated session value and keep it private. Use it only in your own LOFT XMD deployment.
+5. Copy the generated session value and the displayed device mode (Android or iPhone). In your LOFT XMD deployment, set `SESSION_ID` to the session value and `DEVICE_MODE` to the selected mode. Keep the session private.
 
 ## Download
 
