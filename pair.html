@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>LOFT-QUANTUM | Pro Device Link — PairCode Session</title>
+  <meta name="description" content="Instant, encrypted WhatsApp session generator. Pair with a code — lightning fast and zero friction.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LOFT-QUANTUM | Pro Device Link">
+  <meta property="og:description" content="Secure WhatsApp pairing code generator for instant bot sessions.">
+  <meta property="og:image" content="https://files.catbox.moe/d4nl2o.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://files.catbox.moe/d4nl2o.jpg">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #010101;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #f1f5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: #eeeeee #0f0f1a;
+    }
+
+    body::-webkit-scrollbar {
+      width: 5px;
+    }
+    body::-webkit-scrollbar-track {
+      background: #0a0a0f;
+    }
+    body::-webkit-scrollbar-thumb {
+      background: #eeeeee;
+      border-radius: 12px;
+    }
+
+    /* Modern black kinetic background */
+    .bg-kinetic {
+      background: radial-gradient(ellipse at 30% 40%, #0c0c1a, #000000);
+    }
+    
+    .glass-premier {
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(45, 212, 191, 0.18);
+      border-radius: 2.5rem;
+    }
+
+    .glass-card-dark {
+      background: rgba(2, 4, 8, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .glass-card-dark:hover {
+      border-color: rgba(45, 212, 191, 0.55);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 34px -12px rgba(45, 212, 191, 0.2);
+    }
+
+    .gradient-cyber {
+      background: linear-gradient(130deg, #a5f3fc, #eeeeee, #14b8a6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn-pro-solid {
+      background: linear-gradient(95deg, #021212, #031010);
+      border: 1.2px solid rgba(45, 212, 191, 0.65);
+      border-radius: 44px;
+      transition: 0.2s;
+    }
+    .btn-pro-solid:hover {
+      background: #0b2a2a;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 18px rgba(45, 212, 191, 0.3);
+    }
+
+    /* special triple loading ring */
+    .tri-orb {
+      position: relative;
+      width: 80px;
+      height: 80px;
+    }
+    .tri-orb .orbit {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      animation: spinRevolution 1.4s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    }
+    .tri-orb .orbit:nth-child(1) {
+      width: 100%;
+      height: 100%;
+      border-top-color: #eeeeee;
+      animation-duration: 1.2s;
+    }
+    .tri-orb .orbit:nth-child(2) {
+      width: 68%;
+      height: 68%;
+      top: 16%;
+      left: 16%;
+      border-top-color: #14b8a6;
+      animation-duration: 1.5s;
+      animation-direction: reverse;
+    }
+    .tri-orb .orbit:nth-child(3) {
+      width: 36%;
+      height: 36%;
+      top: 32%;
+      left: 32%;
+      border-top-color: #5eead4;
+      animation-duration: 0.9s;
+    }
+    @keyframes spinRevolution {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Loader wrapper (fullscreen pre-access) */
+    .preloader-overlay {
+      position: fixed;
+      inset: 0;
+      background: #000000f2;
+      backdrop-filter: blur(18px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s;
+      visibility: visible;
+      opacity: 1;
+    }
+    .preloader-hidden {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .input-neo {
+      background: #070b0e;
+      border: 1.5px solid #2a3a36;
+      border-radius: 44px;
+      padding: 14px 20px;
+      color: #eef2ff;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      width: 100%;
+    }
+    .input-neo:focus {
+      outline: none;
+      border-color: #eeeeee;
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.25);
+    }
+
+    .badge-pulse {
+      background: rgba(45,212,191,0.08);
+      border: 0.5px solid #eeeeee40;
+      border-radius: 60px;
+      padding: 4px 14px;
+    }
+
+    .divider-phantom {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #eeeeee30, #5eead450, #eeeeee30, transparent);
+    }
+
+    .code-highlight {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 6px;
+      background: linear-gradient(125deg, #b9f5f0, #eeeeee, #5eead4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn-outline-ghost {
+      background: transparent;
+      border: 1px solid #eeeeee60;
+      border-radius: 44px;
+      transition: 0.2s;
+    }
+    .btn-outline-ghost:hover {
+      background: #0e2525;
+      transform: translateY(-2px);
+    }
+
+    [data-anim] {
+      will-change: transform, opacity;
+      transition: opacity 0.6s cubic-bezier(0.2,0.9,0.4,1.1), transform 0.6s cubic-bezier(0.2,0.9,0.4,1.1);
+    }
+    [data-anim="fade-up"]    { opacity: 0; transform: translateY(28px); }
+    [data-anim="zoom-glow"]  { opacity: 0; transform: scale(0.94); }
+    [data-anim="slide-left"] { opacity: 0; transform: translateX(-22px); }
+    [data-anim="slide-right"]{ opacity: 0; transform: translateX(22px); }
+    [data-anim].in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1) translateX(0);
+    }
+    [data-delay="1"] { transition-delay: 0.1s; }
+    [data-delay="2"] { transition-delay: 0.2s; }
+    [data-delay="3"] { transition-delay: 0.3s; }
+    [data-delay="4"] { transition-delay: 0.4s; }
+  </style>
+  <script src="config.js"></script>
+</head>
+<body class="bg-kinetic">
+
+  <!-- PRELOADER: three rotating circles (professional entry) -->
+  <div id="preloader" class="preloader-overlay">
+    <div class="text-center">
+      <div class="tri-orb mx-auto mb-6">
+        <div class="orbit"></div>
+        <div class="orbit"></div>
+        <div class="orbit"></div>
+      </div>
+      <p class="text-gray-200/90 text-sm font-medium tracking-wide uppercase mt-2">quantum handshake</p>
+      <p class="text-gray-400 text-xs mt-3">secure session vault • initializing</p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT (hidden until loader disappears) -->
+  <div id="mainContent" style="opacity: 0; transition: opacity 1s ease;">
+    
+    <!-- navigation (pro, unchanged paths) -->
+    <nav class="sticky top-0 z-50 bg-black/60 backdrop-blur-2xl border-b border-white/5">
+      <div class="max-w-6xl mx-auto px-5 h-14 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3 no-underline">
+          <img src="https://files.catbox.moe/d4nl2o.jpg" alt="LOFT-QUANTUM" class="w-8 h-8 rounded-full border border-teal-400/60 shadow-lg object-cover">
+          <span class="text-base font-extrabold tracking-tight gradient-cyber">LOFT-QUANTUM</span>
+        </a>
+        <div class="hidden md:flex items-center gap-7">
+          <a href="https://github.com/xmdloft23/loft-quantum" target="_blank" class="text-slate-300 text-sm font-medium hover:text-gray-200 transition flex gap-1.5"><i class="fab fa-github text-xs"></i> Source Code</a>
+          <a href="pair.html" class="text-gray-200 text-sm font-medium transition flex gap-1.5"><i class="fas fa-link text-xs"></i> Device Link</a>
+          <a href="qr.html" class="text-slate-300 text-sm hover:text-gray-200 transition flex gap-1.5"><i class="fas fa-qrcode text-xs"></i> QR Code</a>
+          <a href="https://t.me/LOFTxmd" target="_blank" class="text-slate-300 text-sm hover:text-gray-200 transition flex gap-1.5"><i class="fab fa-telegram text-xs"></i> Support</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="qr.html" class="hidden md:inline-flex btn-pro-solid text-white px-4 py-1.5 text-xs font-semibold"><span class="icon-animated"><i class="fas fa-qrcode"></i></span> QR Mode</a>
+          <button id="mobileMenuButton" class="md:hidden text-slate-300 text-xl focus:outline-none"><i class="fas fa-bars"></i></button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile sidebar (pro but minimal) -->
+    <div id="mobileSidebar" class="fixed top-0 left-0 h-full w-72 bg-black/95 backdrop-blur-xl border-r border-white/10 z-50 transform -translate-x-full transition-transform duration-300">
+      <div class="p-5 flex justify-between border-b border-white/10"><span class="font-bold gradient-cyber">LOFT-QUANTUM</span><button id="closeMobileSidebarBtn" class="text-slate-400 text-xl"><i class="fas fa-times"></i></button></div>
+      <div class="p-5 flex flex-col gap-5">
+        <a href="index.html" class="text-gray-300 hover:text-gray-200"><i class="fas fa-home w-6"></i> Home</a>
+        <a href="pair.html" class="text-gray-200"><i class="fas fa-link w-6"></i> Device Link</a>
+        <a href="qr.html" class="text-gray-300 hover:text-gray-200"><i class="fas fa-qrcode w-6"></i> QR Code</a>
+        <a href="https://github.com/xmdloft23/loft-quantum" target="_blank" class="text-gray-300 hover:text-gray-200"><i class="fab fa-github w-6"></i> GitHub</a>
+        <a href="https://t.me/LOFTxmd" target="_blank" class="text-gray-300 hover:text-gray-200"><i class="fab fa-telegram w-6"></i> Support</a>
+      </div>
+    </div>
+
+    <main class="relative z-10">
+      <!-- Hero section device link (pro but paths untouched) -->
+      <section class="min-h-[calc(100vh-80px)] flex items-center justify-center px-5 py-12">
+        <div class="w-full max-w-md mx-auto">
+
+          <div class="text-center mb-7" data-anim="fade-up">
+            <div class="flex justify-center mb-4">
+              <div class="relative">
+                <img src="https://files.catbox.moe/d4nl2o.jpg" class="w-20 h-20 rounded-full border-2 border-teal-400 shadow-2xl object-cover">
+                <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-black rounded-full border border-teal-400 flex items-center justify-center"><i class="fas fa-link text-white text-xs"></i></div>
+              </div>
+            </div>
+            <h1 class="text-3xl font-bold gradient-cyber mb-2">Secure Device Link</h1>
+            <p class="text-slate-400 text-sm">Enter your WhatsApp number (international format)<br>e.g., 255701234567</p>
+          </div>
+
+          <div class="glass-premier p-7" data-anim="zoom-glow" data-delay="1">
+            <!-- Pair form section -->
+            <div id="pairFormSection">
+              <div class="mb-5">
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">WhatsApp Number</label>
+                <div class="relative">
+                  <i class="fas fa-mobile-alt absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+                  <input id="phoneNumber" type="text" inputmode="numeric" placeholder="255XXXXXXXXX" class="input-neo pl-11 pr-4 py-3">
+                </div>
+                <div id="phoneError" class="text-rose-400 text-xs mt-2 hidden gap-1"><i class="fas fa-exclamation-circle"></i><span id="phoneErrorMsg"></span></div>
+              </div>
+
+              <div class="mb-5">
+                <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 block">Session type</label>
+                <div class="flex gap-2 rounded-full border border-white/10 p-1 bg-black/40">
+                  <button type="button" id="typeQuick" class="flex-1 py-2.5 rounded-full text-xs font-bold transition-all duration-200" style="background:linear-gradient(110deg,#0f3a35, #0c2a27); color:white;"><i class="fas fa-bolt mr-1"></i> Quick</button>
+                  <button type="button" id="typeExtend" class="flex-1 py-2.5 rounded-full text-xs font-semibold text-slate-300 transition-all"><i class="fas fa-hourglass-half mr-1"></i> Extended</button>
+                </div>
+              </div>
+
+              <button id="generateCodeBtn" class="w-full btn-pro-solid text-white py-3.5 rounded-full text-sm font-bold flex items-center justify-center gap-2">
+                <span id="btnNormalContent"><i class="fas fa-shield-hooded"></i> Generate Pair Code</span>
+                <span id="btnLoadingSpinner" class="hidden"><span class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span> Generating...</span>
+              </button>
+
+              <div id="globalApiError" class="text-rose-400 text-xs text-center mt-3 hidden"></div>
+
+              <div class="mt-6 pt-4 border-t border-white/10 text-center">
+                <a href="qr.html" class="text-white text-xs no-underline flex items-center justify-center gap-1 hover:text-gray-200 transition"><i class="fas fa-qrcode"></i> Use QR Code instead</a>
+              </div>
+            </div>
+
+            <!-- Result section (pair code result) -->
+            <div id="pairResultSection" class="hidden">
+              <div id="fallbackNotify" class="hidden mb-4 rounded-2xl bg-cyan-950/30 p-3 text-xs flex gap-2 text-cyan-300 border border-cyan-500/30"><i class="fas fa-info-circle"></i><span>Extended session applied automatically (server optimization).</span></div>
+              <div class="text-center mb-4">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-teal-500/20 flex items-center justify-center mb-3"><i class="fas fa-check-circle text-gray-200 text-xl"></i></div>
+                <p class="text-white font-bold">One-time pairing code</p>
+                <p class="text-slate-400 text-xs">WhatsApp → Linked Devices → Link a Device → paste code</p>
+              </div>
+              <div class="bg-black/50 rounded-3xl border border-teal-400/20 p-6 text-center mb-5">
+                <span id="displayPairCode" class="code-highlight text-3xl sm:text-4xl"></span>
+              </div>
+              <div id="pairInstructionText" class="text-center text-slate-300 text-xs mb-4"></div>
+              <div class="flex gap-3 justify-center">
+                <button id="copyCodeBtn" class="btn-outline-ghost px-5 py-2 text-sm flex gap-2 items-center text-gray-200"><i class="fas fa-copy"></i><span id="copyBtnText">Copy</span></button>
+                <button id="newPairRequestBtn" class="btn-pro-solid px-5 py-2 text-sm flex gap-2 items-center"><i class="fas fa-sync-alt"></i> New code</button>
+              </div>
+              <div class="mt-6 text-center"><a href="index.html" class="text-slate-500 text-xs hover:text-gray-200 transition"><i class="fas fa-arrow-left"></i> Dashboard</a></div>
+            </div>
+          </div>
+
+          <!-- stat cards (unchanged but modern) -->
+          <div class="grid grid-cols-3 gap-3 mt-8" data-anim="fade-up" data-delay="2">
+            <div class="glass-card-dark p-4 text-center rounded-2xl"><i class="fas fa-lock text-white text-base"></i><p class="text-slate-400 text-xs mt-1">E2E Encrypted</p></div>
+            <div class="glass-card-dark p-4 text-center rounded-2xl"><i class="fas fa-bolt text-white text-base"></i><p class="text-slate-400 text-xs mt-1">Lightning</p></div>
+            <div class="glass-card-dark p-4 text-center rounded-2xl"><i class="fas fa-infinity text-white text-base"></i><p class="text-slate-400 text-xs mt-1">Zero device</p></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider-phantom max-w-6xl mx-auto"></div>
+
+      <!-- Footer (exact same paths & links) -->
+      <footer class="py-8 px-5 bg-black/40 border-t border-white/5">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <a href="index.html" class="flex items-center gap-2 no-underline">
+            <img src="https://files.catbox.moe/d4nl2o.jpg" class="w-6 h-6 rounded-full border border-teal-400/50 object-cover">
+            <span class="text-xs font-bold gradient-cyber">LOFT-QUANTUM</span>
+          </a>
+          <p class="text-slate-500 text-xs text-center">&copy; <span id="copyrightYear"></span> LOFT-QUANTUM • Built by <a href="https://github.com/xmdloft23" target="_blank" class="text-white no-underline hover:text-gray-200">LOFT-XMD</a></p>
+          <div class="flex gap-2">
+            <a href="https://github.com/xmdloft23/loft-quantum" target="_blank" class="social-icon w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:text-gray-200 hover:bg-teal-900/30 transition"><i class="fab fa-github"></i></a>
+            <a href="https://t.me/LOFTxmd" target="_blank" class="social-icon w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:text-gray-200"><i class="fab fa-telegram"></i></a>
+            <a href="https://whatsapp.com/channel/0029Vb6B9xFCxoAseuG1g610" target="_blank" class="social-icon w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:text-gray-200"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // PRELOADER: 3 rotating circles, then show main interface
+    const preloader = document.getElementById('preloader');
+    const mainContainer = document.getElementById('mainContent');
+
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        preloader.classList.add('preloader-hidden');
+        mainContainer.style.opacity = '1';
+      }, 1500); // Premium feeling: 1.5s of triple circles animation
+    });
+
+    // Intersection Observer for animations
+    const animElements = document.querySelectorAll('[data-anim]');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('in-view');
+        else entry.target.classList.remove('in-view');
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
+    animElements.forEach(el => obs.observe(el));
+
+    // Mobile sidebar micro
+    const mobileBtn = document.getElementById('mobileMenuButton');
+    const mobileSidebar = document.getElementById('mobileSidebar');
+    const closeSidebarBtn = document.getElementById('closeMobileSidebarBtn');
+    if (mobileBtn) mobileBtn.onclick = () => mobileSidebar.style.transform = 'translateX(0)';
+    if (closeSidebarBtn) closeSidebarBtn.onclick = () => mobileSidebar.style.transform = 'translateX(-100%)';
+    document.addEventListener('click', (e) => {
+      if (mobileSidebar && !mobileSidebar.contains(e.target) && !mobileBtn.contains(e.target) && mobileSidebar.style.transform === 'translateX(0px)') {
+        mobileSidebar.style.transform = 'translateX(-100%)';
+      }
+    });
+
+    // Pair code logic (preserving original API paths: /code?number=&type=)
+    let selectedSessionType = 'short'; // 'short' = quick, 'long' = extended
+    const quickBtn = document.getElementById('typeQuick');
+    const extendBtn = document.getElementById('typeExtend');
+    function setActiveType(type) {
+      selectedSessionType = type;
+      if (type === 'short') {
+        quickBtn.style.background = 'linear-gradient(110deg,#0f3a35, #0c2a27)';
+        quickBtn.style.color = 'white';
+        extendBtn.style.background = 'transparent';
+        extendBtn.style.color = '#cbd5e1';
+      } else {
+        extendBtn.style.background = 'linear-gradient(110deg,#0f3a35, #0c2a27)';
+        extendBtn.style.color = 'white';
+        quickBtn.style.background = 'transparent';
+        quickBtn.style.color = '#cbd5e1';
+      }
+    }
+    quickBtn.addEventListener('click', () => setActiveType('short'));
+    extendBtn.addEventListener('click', () => setActiveType('long'));
+    setActiveType('short');
+
+    const phoneInput = document.getElementById('phoneNumber');
+    const generateBtn = document.getElementById('generateCodeBtn');
+    const normalContent = document.getElementById('btnNormalContent');
+    const loadingSpan = document.getElementById('btnLoadingSpinner');
+    const phoneErrorDiv = document.getElementById('phoneError');
+    const phoneErrorMsgSpan = document.getElementById('phoneErrorMsg');
+    const globalError = document.getElementById('globalApiError');
+    const formSection = document.getElementById('pairFormSection');
+    const resultSection = document.getElementById('pairResultSection');
+    const displayCodeSpan = document.getElementById('displayPairCode');
+    const instructionPara = document.getElementById('pairInstructionText');
+    const fallbackNotify = document.getElementById('fallbackNotify');
+    const copyCodeBtn = document.getElementById('copyCodeBtn');
+    const copyBtnTextSpan = document.getElementById('copyBtnText');
+    const newCodeBtn = document.getElementById('newPairRequestBtn');
+
+    phoneInput.addEventListener('input', () => {
+      phoneInput.value = phoneInput.value.replace(/\D/g, '');
+      phoneErrorDiv.classList.add('hidden');
+      globalError.classList.add('hidden');
+    });
+
+    function showPhoneError(msg) {
+      phoneErrorMsgSpan.innerText = msg;
+      phoneErrorDiv.classList.remove('hidden');
+      phoneInput.classList.add('shake');
+      setTimeout(() => phoneInput.classList.remove('shake'), 400);
+    }
+
+    generateBtn.addEventListener('click', async () => {
+      const rawNumber = phoneInput.value.trim();
+      if (!rawNumber || rawNumber.length < 9 || rawNumber.length > 15) {
+        showPhoneError('Valid WhatsApp number required (10-15 digits, no "+")');
+        return;
+      }
+      phoneErrorDiv.classList.add('hidden');
+      globalError.classList.add('hidden');
+      normalContent.classList.add('hidden');
+      loadingSpan.classList.remove('hidden');
+      generateBtn.disabled = true;
+
+      try {
+        const apiBase = String(window.LOFT_MODE_API_BASE || '').replace(/\\/+$/, '');
+        if (!apiBase || apiBase.includes('YOUR-LOFT-MODE-APP')) throw new Error('Pairing service is not configured yet.');
+        const url = `${apiBase}/code?number=${encodeURIComponent(rawNumber)}&type=${selectedSessionType}`;
+        const response = await fetch(url);
+        const data = await response.json();
+        const code = data.code || '';
+        if (!response.ok || !code || code.toLowerCase().includes('error') || code.toLowerCase().includes('unavailable')) {
+          throw new Error(code || 'Unable to generate pairing code. Try again.');
+        }
+        displayCodeSpan.innerText = code;
+        instructionPara.innerText = data.instruction || 'Open WhatsApp → Settings → Linked Devices → Link a Device → paste this code.';
+        if (data.fallback) fallbackNotify.classList.remove('hidden');
+        else fallbackNotify.classList.add('hidden');
+        formSection.classList.add('hidden');
+        resultSection.classList.remove('hidden');
+      } catch (err) {
+        globalError.innerText = err.message || 'Service unavailable. Please refresh or try QR mode.';
+        globalError.classList.remove('hidden');
+      } finally {
+        normalContent.classList.remove('hidden');
+        loadingSpan.classList.add('hidden');
+        generateBtn.disabled = false;
+      }
+    });
+
+    copyCodeBtn.addEventListener('click', () => {
+      const currentCode = displayCodeSpan.innerText;
+      if (!currentCode) return;
+      navigator.clipboard.writeText(currentCode).then(() => {
+        copyBtnTextSpan.innerText = 'Copied!';
+        copyCodeBtn.classList.add('bg-teal-900/30');
+        setTimeout(() => {
+          copyBtnTextSpan.innerText = 'Copy';
+          copyCodeBtn.classList.remove('bg-teal-900/30');
+        }, 2200);
+      });
+    });
+
+    newCodeBtn.addEventListener('click', () => {
+      resultSection.classList.add('hidden');
+      formSection.classList.remove('hidden');
+      phoneInput.value = '';
+      phoneInput.focus();
+      globalError.classList.add('hidden');
+    });
+
+    document.getElementById('copyrightYear').innerText = new Date().getFullYear();
+
+    // Favicon circular (pro)
+    const canvasFav = document.createElement('canvas');
+    canvasFav.width = 64; canvasFav.height = 64;
+    const ctxFav = canvasFav.getContext('2d');
+    const imgFav = new Image();
+    imgFav.crossOrigin = 'Anonymous';
+    imgFav.onload = () => {
+      ctxFav.beginPath(); ctxFav.arc(32,32,32,0,Math.PI*2); ctxFav.closePath(); ctxFav.clip();
+      ctxFav.drawImage(imgFav,0,0,64,64);
+      const link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+      link.type = 'image/png'; link.rel = 'shortcut icon';
+      link.href = canvasFav.toDataURL();
+      document.head.appendChild(link);
+    };
+    imgFav.src = 'https://files.catbox.moe/d4nl2o.jpg';
+  </script>
+  <style>
+    .shake { animation: shortShake 0.4s ease; }
+    @keyframes shortShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+    .social-icon { transition: all 0.2s; }
+  </style>
+</body>
+</html>
