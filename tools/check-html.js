@@ -17,4 +17,4 @@ for (const page of pages) {
 }
 new vm.Script(fs.readFileSync('config.js', 'utf8'), { filename: 'config.js' });
 checked++;
-console.log(\`Checked \${checked} embedded/config JavaScript block(s).\`);
+console.log('Checked ' + checked + ' embedded/config JavaScript block(s).');
